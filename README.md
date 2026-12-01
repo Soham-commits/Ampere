@@ -22,6 +22,8 @@
 
 A map pin alone cannot tell an EV driver whether a charger is within range, fits their car, or can be reserved. Ampere is a Pune-based prototype that filters chargers by an estimated road budget and plug compatibility, then lets drivers book a demo bay at a café, office, or residential site.
 
+**Growthx Code: X5SQ9Y**
+
 Community listings and accounts are synthetic. Checkout, refunds, charging measurements, receipts, and payouts use simulated values. The backend also ships a snapshot of real public chargers from Open Charge Map with OSRM road distances measured from the console's demo origin. Those directory entries appear in the jury console and search API. The driver's Stations screen shows bookable demo sites.
 
 ## Portals and features
