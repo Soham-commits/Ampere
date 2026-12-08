@@ -84,8 +84,8 @@ export function MapView({
     <div className={className}>
       <MapContainer center={[origin.lat, origin.lng]} zoom={14} zoomControl={false} attributionControl className="h-full w-full" style={{ background: '#eef2f7' }}>
         <TileLayer
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Tiles <a href="https://www.openstreetmap.fr/">OSM France</a> · Style <a href="https://www.hotosm.org/">HOT</a>'
           maxZoom={19}
           eventHandlers={{ tileerror: () => setTileErrors((n) => n + 1), tileload: () => setTileErrors(0) }}
         />
