@@ -1,17 +1,9 @@
-# Ampere
+<h1 align="center">Ampere</h1>
 
-**Find a charger your EV can reach, use, and book.**
-
-[Live website](https://ampere-stochastic.onrender.com/) · [Try the driver demo](https://ampere-stochastic.onrender.com/app/?demo=driver) · [Choose a demo account](https://ampere-stochastic.onrender.com/app/signin) · [Jury console](https://ampere-stochastic.onrender.com/app/jury)
-
-> [!TIP]
-> **Best experienced on mobile** 📱
->
-> Ampere is a mobile-first EV charging app, designed for drivers on the move. Open the [live driver demo](https://ampere-stochastic.onrender.com/app/?demo=driver) on your phone for the intended experience.
->
-> **Viewing on desktop?** Use your browser’s developer tools to switch to a mobile viewport, then explore the app in portrait orientation.
-
-The Render deployment uses the **`deploy/render-ampere`** branch. It serves the landing page, charging PWA, and Hono API from one origin, with PostgreSQL-backed booking events and cross-device updates.
+<p align="center">
+  <strong>Find a charger your EV can reach, use, and book.</strong><br>
+  EV charging, shared. Designed for drivers on the move.
+</p>
 
 <p align="center">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-087EA4?logo=react&amp;logoColor=white">
@@ -20,6 +12,27 @@ The Render deployment uses the **`deploy/render-ampere`** branch. It serves the 
   <img alt="Leaflet" src="https://img.shields.io/badge/Leaflet-397F27?logo=leaflet&amp;logoColor=white">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&amp;logoColor=white">
 </p>
+
+<p align="center">
+  <a href="https://ampere-stochastic.onrender.com/"><strong>Live Website ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://ampere-stochastic.onrender.com/app/?demo=driver"><strong>Try the Mobile Demo ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://ampere-stochastic.onrender.com/app/signin">Demo Accounts</a>
+  &nbsp; · &nbsp;
+  <a href="https://ampere-stochastic.onrender.com/app/jury">Jury Console</a>
+</p>
+
+<p align="center">
+  <a href="https://ampere-stochastic.onrender.com/">
+    <img src="assets/readme/ampere-desktop-mockup.png" width="100%" alt="Ampere website displayed in a MacBook Pro mockup, with the mobile EV charging app on its landing page">
+  </a>
+</p>
+
+> [!TIP]
+> **Made for mobile. Best explored in portrait.** 📱
+>
+> Open the [charging demo](https://ampere-stochastic.onrender.com/app/?demo=driver) on your phone for the intended experience. On desktop, switch your browser’s developer tools to a **mobile viewport** before exploring the app.
 
 <p align="center">
   <img src="assets/phone_4.png" width="25%" alt="Ampere Driver Profile showing vehicle details, battery level, range budget, and charge target">
@@ -90,6 +103,8 @@ A booking request records an event and holds the slot. In server-backed mode, th
 | `assets/readme/` | README mockups |
 
 ## Render deployment
+
+The Render deployment uses the **`deploy/render-ampere`** branch. It serves the landing page, charging PWA, and Hono API from one origin, with PostgreSQL-backed booking events and cross-device updates.
 
 The live service is [ampere-stochastic.onrender.com](https://ampere-stochastic.onrender.com/). Its routes are:
 
