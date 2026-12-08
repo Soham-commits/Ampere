@@ -1,0 +1,32 @@
+name: Keep Ampere awake
+
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ampere-keep-alive
+  cancel-in-progress: false
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Ampere health endpoint
+        shell: bash
+        env:
+          HEALTH_URL: https://ampere-stochastic.onrender.com/healthz
+        run: |
+          for attempt in 1 2 3; do
+            if curl --fail --silent --show-error --max-time 90 "$HEALTH_URL" | jq --exit-status '.ok == true'; then
+              echo "Ampere is healthy"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Ampere health check failed after three attempts" >&2
+          exit 1
