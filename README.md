@@ -2,6 +2,10 @@
 
 **Find a charger your EV can reach, use, and book.**
 
+[Live website](https://ampere-stochastic.onrender.com/) · [Try the driver demo](https://ampere-stochastic.onrender.com/app/?demo=driver) · [Choose a demo account](https://ampere-stochastic.onrender.com/app/signin) · [Jury console](https://ampere-stochastic.onrender.com/app/jury)
+
+The Render deployment uses the **`deploy/render-ampere`** branch. It serves the landing page, charging PWA, and Hono API from one origin, with PostgreSQL-backed booking events and cross-device updates.
+
 <p align="center">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-087EA4?logo=react&amp;logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white">
@@ -20,9 +24,7 @@
 
 ## Overview
 
-A map pin alone cannot tell an EV driver whether a charger is within range, fits their car, or can be reserved. Ampere is a Pune-based prototype that filters chargers by an estimated road budget and plug compatibility, then lets drivers book a demo bay at a café, office, or residential site.
-
-
+A map pin alone cannot tell an EV driver whether a charger is within range, fits their car, or can be reserved. Ampere is a deployed EV charging demo for Pune that filters chargers by an estimated road budget and plug compatibility, then lets drivers book a demo bay at a café, office, or residential site.
 
 Community listings and accounts are synthetic. Checkout, refunds, charging measurements, receipts, and payouts use simulated values. The backend also ships a snapshot of real public chargers from Open Charge Map with OSRM road distances measured from the console's demo origin. Those directory entries appear in the jury console and search API. The driver's Stations screen shows bookable demo sites.
 
@@ -67,7 +69,7 @@ flowchart LR
   API -->|Booking updates| App
 ```
 
-A booking request records an event and holds the slot. In server-backed mode, the API commits the event to PostgreSQL before replying and streams the update to eligible sessions. The server runs a single booking engine instance. The browser demo works without PostgreSQL or API credentials. Map tiles require network access.
+A booking request records an event and holds the slot. In server-backed mode, the API commits the event to PostgreSQL before replying and streams the update to eligible sessions. The server runs a single booking engine instance. The separate browser-only build works without PostgreSQL or API credentials. The deployed build requires the API for booking operations. Both builds use **Leaflet / React Leaflet** with OpenStreetMap data and **OSM France HOT tiles**; tiles require network access. Public map pins do not establish current availability or permission to charge.
 
 ## Folder overview
 
@@ -80,15 +82,47 @@ A booking request records an event and holds the slot. In server-backed mode, th
 | `backend/db/` and `backend/data/` | PostgreSQL migrations and the public charger snapshot |
 | `assets/readme/` | README mockups |
 
+## Render deployment
+
+The live service is [ampere-stochastic.onrender.com](https://ampere-stochastic.onrender.com/). Its routes are:
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Animated product landing page |
+| `/app/` | Charging PWA and demo account sign-in |
+| `/app/?demo=driver` | Start as Aarav, the seeded driver |
+| `/app/signin` | Choose a driver, host, operations, or jury account |
+| `/app/jury` | TICKET / READY console; choose Jury panel at sign-in |
+| `/healthz` | JSON health check that also queries PostgreSQL |
+
+To reproduce this branch's server-backed deployment, use a **Render Node Web Service** with a PostgreSQL database and these repository-root commands. These are reproducible setup instructions; the repository does not contain a Render Blueprint.
+
+| Setting | Value |
+| --- | --- |
+| Branch | `deploy/render-ampere` |
+| Root Directory | Repository root (leave blank) |
+| Build Command | `npm ci --include=dev && npm ci --prefix frontend --include=dev && npm ci --prefix backend --include=dev && npm run build:web --prefix backend` |
+| Start Command | `npm start --prefix backend` |
+| Health Check Path | `/healthz` |
+| Instances | **One**; the booking engine keeps a write-through in-memory state |
+
+Set `DATABASE_URL` to the database connection URI and `TOKEN_SECRET` to a stable, generated signing key in Render's environment settings. Never commit either value. Pin a supported Node version explicitly; CI currently uses Node 26. Render supports the `NODE_VERSION` environment variable. The server binds to `0.0.0.0` and uses Render's `PORT` when provided.
+
+`build:web` writes the landing page to `dist/` and rebuilds `dist/app/` against the HTTP backend. A plain root `npm run build` produces the **browser-only** app instead, so it is not interchangeable with the deployment build. Build tools and the `tsx` start command are dev dependencies, which is why the install commands include them explicitly.
+
+No `VITE_AMPERE_API_URL` or additional CORS origin is needed when the web app and API share this origin. If you split them, set the API URL **at build time** and add the web origin to `CORS_ORIGIN`. Only public configuration belongs in `VITE_` variables.
+
+See Render's [web service configuration](https://render.com/docs/web-services) and [Node version settings](https://render.com/docs/node-version).
+
 ## Run locally
 
-Use Node.js **22.12+** and npm. The server-backed mode also requires PostgreSQL **15+**.
+Use Node.js **22.12+** and npm (CI uses Node 26). The server-backed mode also requires PostgreSQL **15+**.
 
 ```bash
-git clone --branch main https://github.com/Soham-commits/Ampere.git
+git clone --branch deploy/render-ampere --single-branch https://github.com/Soham-commits/Ampere.git
 cd Ampere
-npm ci
-npm ci --prefix frontend
+npm ci --include=dev
+npm ci --prefix frontend --include=dev
 ```
 
 ### Browser demo
@@ -106,7 +140,7 @@ Create a local database and build the server-backed web app.
 ```bash
 createdb ampere
 cd backend
-npm ci
+npm ci --include=dev
 cp example.env .env
 npm run build:web
 ```
@@ -123,6 +157,8 @@ PORT=8787
 node --env-file=.env --import tsx src/main.ts
 ```
 
+`npm start` reads exported environment variables; it does not automatically load `.env`. The command above loads the local file explicitly. On Render, the dashboard provides the environment variables.
+
 The first start migrates and seeds the database. Open the [server-backed app](http://localhost:8787/app/) or the [jury console](http://localhost:8787/app/jury). Phones on the same Wi-Fi can use the network URL printed at startup.
 
 | Optional setting | When to use it |
@@ -132,7 +168,25 @@ The first start migrates and seeds the database. Open the [server-backed app](ht
 
 In the jury console, try `TICKET|Tata Nexon EV|4|18.5362|73.8939|CCS2` as **Jury panel**. Follow the printed `READY` command to confirm the demo request.
 
-For reset, hot reload, and database test commands, see the [backend guide](backend/README.md). Run `npm test --prefix frontend` from the root for app tests.
+## Checks
+
+From the repository root:
+
+```bash
+npm test --prefix frontend
+npm run build
+npm run typecheck --prefix backend
+```
+
+For the deployment build, use `npm run build:web --prefix backend`. Backend integration tests require a separate disposable PostgreSQL database (`ampere_test` by default, or `TEST_DATABASE_URL`); they reset fixtures. Never point them at the deployed database. See the [backend guide](backend/README.md) for those tests, local reset, and hot reload.
+
+## Demo boundaries
+
+- Demo accounts are selectable by anyone. Signed per-tab tokens enforce the selected actor's permissions; this is not production user authentication.
+- Community listings, checkout, refunds, metering, receipts, and host payouts remain simulated even when booking events are stored in PostgreSQL.
+- The public charger directory is a bundled snapshot, not a live availability feed, and those entries cannot be reserved.
+- Trip planning uses sample routes and stops. Distances, energy budgets, charging estimates, and solar/savings figures are planning aids, not verified operating guarantees.
+- Demo clock changes and resets affect the shared server state across devices. Run one server instance; horizontal scaling is not implemented.
 
 ## Team
 
