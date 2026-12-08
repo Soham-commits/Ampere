@@ -4,6 +4,13 @@
 
 [Live website](https://ampere-stochastic.onrender.com/) · [Try the driver demo](https://ampere-stochastic.onrender.com/app/?demo=driver) · [Choose a demo account](https://ampere-stochastic.onrender.com/app/signin) · [Jury console](https://ampere-stochastic.onrender.com/app/jury)
 
+> [!TIP]
+> **Best experienced on mobile** 📱
+>
+> Ampere is a mobile-first EV charging app, designed for drivers on the move. Open the [live driver demo](https://ampere-stochastic.onrender.com/app/?demo=driver) on your phone for the intended experience.
+>
+> **Viewing on desktop?** Use your browser’s developer tools to switch to a mobile viewport, then explore the app in portrait orientation.
+
 The Render deployment uses the **`deploy/render-ampere`** branch. It serves the landing page, charging PWA, and Hono API from one origin, with PostgreSQL-backed booking events and cross-device updates.
 
 <p align="center">
