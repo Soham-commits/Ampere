@@ -6,24 +6,6 @@
 </p>
 
 <p align="center">
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-087EA4?logo=react&amp;logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white">
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?logo=vite&amp;logoColor=white">
-  <img alt="Leaflet" src="https://img.shields.io/badge/Leaflet-397F27?logo=leaflet&amp;logoColor=white">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&amp;logoColor=white">
-</p>
-
-<p align="center">
-  <a href="https://ampere-stochastic.onrender.com/"><strong>Live&nbsp;Website&nbsp;↗</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://ampere-stochastic.onrender.com/app/?demo=driver"><strong>Try&nbsp;the&nbsp;Mobile&nbsp;Demo&nbsp;↗</strong></a>
-  <br>
-  <a href="https://ampere-stochastic.onrender.com/app/signin">Demo&nbsp;Accounts</a>
-  &nbsp; · &nbsp;
-  <a href="https://ampere-stochastic.onrender.com/app/jury">Jury&nbsp;Console</a>
-</p>
-
-<p align="center">
   <a href="https://ampere-stochastic.onrender.com/">
     <img src="assets/readme/ampere-desktop-mockup.png" width="100%" alt="Ampere website displayed in a MacBook Pro mockup, with the mobile EV charging app on its landing page">
   </a>
@@ -32,7 +14,7 @@
 > [!TIP]
 > **Made for mobile. Best explored in portrait.** 📱
 >
-> Open the [charging demo](https://ampere-stochastic.onrender.com/app/?demo=driver) on your phone for the intended experience. On desktop, switch your browser’s developer tools to a **mobile viewport** before exploring the app.
+> Open the [live website](https://ampere-stochastic.onrender.com/) on your phone for the intended experience. On desktop, switch your browser’s developer tools to a **mobile viewport** before exploring the app.
 
 <p align="center">
   <img src="assets/phone_4.png" width="25%" alt="Ampere Driver Profile showing vehicle details, battery level, range budget, and charge target">
