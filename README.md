@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <a href="https://ampere-stochastic.onrender.com/"><strong>Live Website ↗</strong></a>
+  <a href="https://ampere-stochastic.onrender.com/"><strong>Live&nbsp;Website&nbsp;↗</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://ampere-stochastic.onrender.com/app/?demo=driver"><strong>Try the Mobile Demo ↗</strong></a>
+  <a href="https://ampere-stochastic.onrender.com/app/?demo=driver"><strong>Try&nbsp;the&nbsp;Mobile&nbsp;Demo&nbsp;↗</strong></a>
+  <br>
+  <a href="https://ampere-stochastic.onrender.com/app/signin">Demo&nbsp;Accounts</a>
   &nbsp; · &nbsp;
-  <a href="https://ampere-stochastic.onrender.com/app/signin">Demo Accounts</a>
-  &nbsp; · &nbsp;
-  <a href="https://ampere-stochastic.onrender.com/app/jury">Jury Console</a>
+  <a href="https://ampere-stochastic.onrender.com/app/jury">Jury&nbsp;Console</a>
 </p>
 
 <p align="center">
